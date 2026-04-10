@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modern HTML Quiz</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <div class="quiz-container" id="quiz-box">
+        <!-- Progress Bar -->
+        <div class="progress-container">
+            <div class="progress-bar" id="progress"></div>
+        </div>
+
+        <!-- Timer & Stats -->
+        <div class="quiz-header">
+            <div class="timer">
+                <span>Time Left:</span>
+                <span id="timer">01:10</span>
+            </div>
+            <div class="score-track">
+                Question <span id="current-q">1</span>/<span id="total-q">10</span>
+            </div>
+        </div>
+
+        <!-- Question Section -->
+        <div class="question-section">
+            <h2 id="question">Question text goes here?</h2>
+            
+            <div class="options-grid">
+                <label class="option-card">
+                    <input type="radio" name="answer" value="1" onchange="enableBtn()">
+                    <span class="radio-custom"></span>
+                    <span id="option1" class="option-text"></span>
+                </label>
+                
+                <label class="option-card">
+                    <input type="radio" name="answer" value="2" onchange="enableBtn()">
+                    <span class="radio-custom"></span>
+                    <span id="option2" class="option-text"></span>
+                </label>
+                
+                <label class="option-card">
+                    <input type="radio" name="answer" value="3" onchange="enableBtn()">
+                    <span class="radio-custom"></span>
+                    <span id="option3" class="option-text"></span>
+                </label>
+            </div>
+        </div>
+
+        <button id="btn" disabled onclick="handleNext()">Next Question</button>
+    </div>
+
+    <!-- Result Screen (Hidden by default) -->
+    <div class="result-container" id="result-box" style="display: none;">
+        <div class="icon">🏆</div>
+        <h2>Quiz Completed!</h2>
+        <p id="score-text"></p>
+        <button onclick="location.reload()">Restart Quiz</button>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
